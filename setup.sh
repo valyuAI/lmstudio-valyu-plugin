@@ -38,7 +38,7 @@ fi
 if [ ! -f ".env" ]; then
     echo ""
     echo "Please enter your Valyu API key"
-    echo "(Get one at https://platform.valyu.network/)"
+    echo "(Get one at https://platform.valyu.ai/)"
     echo ""
     read -p "API Key: " api_key
 
@@ -182,7 +182,7 @@ echo ""
 echo "4. Toggle 'valyu' plugin ON"
 echo ""
 echo "5. Test with:"
-echo "   'Use valyu_deepsearch to search for AI news'"
+echo "   'Use valyu_search to search for AI news'"
 echo ""
 echo "======================================"
 echo ""

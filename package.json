@@ -1,11 +1,14 @@
 {
   "name": "lms-plugin-valyu",
-  "version": "1.0.2",
-  "description": "Valyu DeepSearch and Contents API plugin for LMStudio",
+  "version": "1.0.3",
+  "description": "Valyu Search, Contents, DeepResearch, and Monitor plugin for LM Studio",
   "main": "index.js",
   "scripts": {
     "dev": "lms dev",
-    "push": "lms push"
+    "push": "lms push",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test test/*.test.js"
   },
   "author": "",
   "license": "ISC",
