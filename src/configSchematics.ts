@@ -6,7 +6,8 @@ export const configSchematics = createConfigSchematics()
     "string",
     {
       displayName: "Valyu API Key",
-      hint: "Your Valyu API key for accessing DeepSearch and Contents API. Get one at platform.valyu.network",
+      hint: "Your Valyu API key for Search, Contents, DeepResearch, and Monitor. Get one at platform.valyu.ai",
+      isProtected: true,
     },
     process.env.VALYU_API_KEY || ""
   )
@@ -14,10 +15,12 @@ export const configSchematics = createConfigSchematics()
     "searchType",
     "select",
     {
-      displayName: "Search Type",
-      hint: "Select the type of search to perform. General for general web search, Academic for academic papers, Financial for financial data. (default: General)",
+      displayName: "Default Search Type",
+      hint: "Default search scope: All (web + datasets), Web only, News only, Academic papers, or Financial data. (default: All)",
       options: [
-        { value: "general", displayName: "General" },
+        { value: "general", displayName: "All (Web + Datasets)" },
+        { value: "web", displayName: "Web Only" },
+        { value: "news", displayName: "News Only" },
         { value: "academic", displayName: "Academic" },
         { value: "financial", displayName: "Financial" },
       ],
@@ -29,7 +32,7 @@ export const configSchematics = createConfigSchematics()
     "numeric",
     {
       displayName: "Max Search Results",
-      hint: "Maximum number of search results to return: for smaller models, use 3-5, for larger models with better context windows, use 10-20 (default: 5)",
+      hint: "Maximum number of search results to return: for smaller models, use 3-5; for larger models with bigger context windows, use 10-20. (default: 5)",
       slider: {
         min: 1,
         max: 20,
@@ -44,11 +47,11 @@ export const configSchematics = createConfigSchematics()
     "select",
     {
       displayName: "Response Length",
-      hint: "Control content length: 'short' for smaller models, 'medium' for balanced output, 'long' for longer outputs, 'max' for models with high context limits. (default: short)",
+      hint: "Control content length per result: 'short' (1,000 chars, best for smaller models), 'medium' (2,500 chars), 'large' (10,000 chars), 'max' (full content). (default: short)",
       options: [
         { value: "short", displayName: "Short" },
         { value: "medium", displayName: "Medium" },
-        { value: "long", displayName: "Long" },
+        { value: "large", displayName: "Large" },
         { value: "max", displayName: "Max" },
       ],
     },
@@ -59,16 +62,7 @@ export const configSchematics = createConfigSchematics()
     "boolean",
     {
       displayName: "Fast Mode",
-      hint: "Enable fast mode for faster response times but shoter, less detailed content. (default: false)",
-    },
-    false
-  )
-  .field(
-    "summary",
-    "boolean",
-    {
-      displayName: "Summary Mode",
-      hint: "Get summarized responses instead of raw search results. Returns a single coherent answer rather than multiple search results. Good for smaller models which struggle with longer context. (default: false)",
+      hint: "Enable fast mode for lower latency and shorter, less detailed search results. (default: false)",
     },
     false
   )
