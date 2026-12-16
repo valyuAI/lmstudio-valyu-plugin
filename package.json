@@ -1,6 +1,6 @@
 {
   "name": "lms-plugin-valyu",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Valyu Search, Contents, DeepResearch, and Monitor plugin for LM Studio",
   "main": "index.js",
   "scripts": {

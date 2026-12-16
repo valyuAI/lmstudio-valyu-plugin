@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.3 - 2026-12-16
 
 ### Added
 - `valyu_datasources` tool to search and list available Valyu dataset IDs and categories.
